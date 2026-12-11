@@ -1,4 +1,4 @@
-﻿
+
 using ParkingLib;
 using System;
 using System.Drawing;
@@ -11,84 +11,95 @@ namespace Park_Go
     {
         private FormShadow shadow;
         private Point mouseOffset;
+
         public DateTime UpdatedTimeOut { get; set; }
+
         private DateTime originalTimeIn;
         private string originalVehicle;
 
-        private void UpdateFeePreview()
+        public UpdateForm()
         {
-            // Check if all fields contain actual values.
-            if (string.IsNullOrWhiteSpace(tbMonthOut.Text) ||
-                string.IsNullOrWhiteSpace(tbDayOut.Text) ||
-                string.IsNullOrWhiteSpace(tbYearOut.Text) ||
-                string.IsNullOrWhiteSpace(tbHourOut.Text) ||
-                string.IsNullOrWhiteSpace(tbMinuteOut.Text) ||
-                tbMonthOut.Text == "MM" ||
-                tbDayOut.Text == "DD" ||
-                tbYearOut.Text == "YYYY" ||
-                tbHourOut.Text == "HH" ||
-                tbMinuteOut.Text == "MM" ||
-                cbPeriodOut.SelectedIndex == -1)
+            InitializeComponent();
+
+            SetupPlaceholder(tbMonthOut, "MM");
+            SetupPlaceholder(tbDayOut, "DD");
+            SetupPlaceholder(tbYearOut, "YYYY");
+            SetupPlaceholder(tbHourOut, "HH");
+            SetupPlaceholder(tbMinuteOut, "MM");
+
+            tbMonthOut.KeyPress += NumbersOnly_KeyPress;
+            tbDayOut.KeyPress += NumbersOnly_KeyPress;
+            tbYearOut.KeyPress += NumbersOnly_KeyPress;
+            tbHourOut.KeyPress += NumbersOnly_KeyPress;
+            tbMinuteOut.KeyPress += NumbersOnly_KeyPress;
+
+            tbMonthOut.MaxLength = 2;
+            tbDayOut.MaxLength = 2;
+            tbYearOut.MaxLength = 4;
+            tbHourOut.MaxLength = 2;
+            tbMinuteOut.MaxLength = 2;
+
+            tbMonthOut.TextChanged += DateTimeField_TextChanged;
+            tbDayOut.TextChanged += DateTimeField_TextChanged;
+            tbYearOut.TextChanged += DateTimeField_TextChanged;
+            tbHourOut.TextChanged += DateTimeField_TextChanged;
+            tbMinuteOut.TextChanged += DateTimeField_TextChanged;
+
+            tbMonthOut.TextChanged += (s, e) => UpdateFeePreview();
+            tbDayOut.TextChanged += (s, e) => UpdateFeePreview();
+            tbYearOut.TextChanged += (s, e) => UpdateFeePreview();
+            tbHourOut.TextChanged += (s, e) => UpdateFeePreview();
+            tbMinuteOut.TextChanged += (s, e) => UpdateFeePreview();
+
+            cbPeriodOut.SelectedIndexChanged += (s, e) => UpdateFeePreview();
+
+            tbMonthOut.KeyDown += MoveToNextField;
+            tbDayOut.KeyDown += MoveToNextField;
+            tbYearOut.KeyDown += MoveToNextField;
+            tbHourOut.KeyDown += MoveToNextField;
+            tbMinuteOut.KeyDown += MoveToNextField;
+
+            tbMonthOut.Leave += DateTimeField_Leave;
+            tbDayOut.Leave += DateTimeField_Leave;
+            tbHourOut.Leave += DateTimeField_Leave;
+            tbMinuteOut.Leave += DateTimeField_Leave;
+
+            shadow = new FormShadow(this);
+
+            this.Shown += (s, e) =>
             {
-                Output.Text = "Complete the date and time to preview fee.";
-                return;
-            }
+                shadow.ShowBehindTarget();
+            };
 
-            try
-            {
-                int month = int.Parse(tbMonthOut.Text);
-                int day = int.Parse(tbDayOut.Text);
-                int year = int.Parse(tbYearOut.Text);
+            this.FormBorderStyle = FormBorderStyle.None;
+            this.StartPosition = FormStartPosition.CenterParent;
 
-                int hour = int.Parse(tbHourOut.Text);
-                int minute = int.Parse(tbMinuteOut.Text);
+            CreateCloseButton();
 
-                // Validate the time values.
-                if (hour < 1 || hour > 12 || minute < 0 || minute > 59)
-                {
-                    Output.Text = "Please enter a valid time.";
-                    return;
-                }
+            this.MouseDown += Form_MouseDown;
+            this.MouseMove += Form_MouseMove;
 
-                // Convert 12-hour time to 24-hour time.
-                string period = cbPeriodOut.Text;
+            label1.MouseDown += Form_MouseDown;
+            label1.MouseMove += Form_MouseMove;
 
-                if (period == "PM" && hour != 12)
-                    hour += 12;
-                else if (period == "AM" && hour == 12)
-                    hour = 0;
+            label2.MouseDown += Form_MouseDown;
+            label2.MouseMove += Form_MouseMove;
 
-                // Construct the Time-Out date and time.
-                DateTime previewTimeOut = new DateTime(
-                    year, month, day, hour, minute, 0
-                );
+            label3.MouseDown += Form_MouseDown;
+            label3.MouseMove += Form_MouseMove;
 
-                // Make sure Time-Out is later than Time-In.
-                ParkingCalculator calculator = new ParkingCalculator();
+            MakeRounded(pnlPlate, 12);
+            MakeRounded(pnlTimeIn, 12);
+            MakeRounded(pnlTimeOut, 12);
+            MakeRounded(panelOutput, 12);
+            MakeRounded(btnUpdate, 14);
 
-                calculator.ValidateTime(originalTimeIn, previewTimeOut);
+            MakeFormRounded(25);
+            this.Resize += (sender, e) => MakeFormRounded(20);
 
-                // Calculate parking hours and fee.
-                int hours = calculator.CalculateHours(
-                    originalTimeIn,
-                    previewTimeOut
-                );
-
-                double fee = calculator.CalculateFee(hours, originalVehicle);
-
-                // Display the preview.
-                Output.Text = "₱" + fee.ToString("0.00") +
-                              " (" + hours + " parking hours)";
-            }
-            catch (InvalidTimeException)
-            {
-                Output.Text = "Time-Out must be later than Time-In.";
-            }
-            catch (Exception)
-            {
-                Output.Text = "Please enter a valid date and time.";
-            }
+            cbPeriodOut.DropDownStyle = ComboBoxStyle.DropDownList;
         }
+
         private void SetupPlaceholder(TextBox textBox, string placeholder)
         {
             textBox.Tag = placeholder;
@@ -113,6 +124,7 @@ namespace Park_Go
                 }
             };
         }
+
         private void NumbersOnly_KeyPress(object sender, KeyPressEventArgs e)
         {
             if (char.IsControl(e.KeyChar))
@@ -128,7 +140,6 @@ namespace Park_Go
 
             if (textBox == tbHourOut)
             {
-                // Only allow hours from 1 to 12.
                 string newValue = textBox.Text + e.KeyChar;
 
                 if (int.TryParse(newValue, out int hour))
@@ -143,7 +154,6 @@ namespace Park_Go
             }
             else if (textBox == tbMinuteOut)
             {
-                // Only allow minutes from 00 to 59.
                 string newValue = textBox.Text + e.KeyChar;
 
                 if (int.TryParse(newValue, out int minute))
@@ -157,6 +167,7 @@ namespace Park_Go
                 }
             }
         }
+
         private void CreateCloseButton()
         {
             Button btnClose = new Button();
@@ -251,6 +262,7 @@ namespace Park_Go
         public void LoadRecord(string plateNo, DateTime timeIn, string vehicle)
         {
             tbPlateNo.Text = plateNo;
+
             originalTimeIn = timeIn;
             originalVehicle = vehicle;
 
@@ -275,7 +287,6 @@ namespace Park_Go
             }
         }
 
-
         private void FormatDateTimeField(TextBox textBox)
         {
             if (textBox == tbYearOut)
@@ -294,14 +305,12 @@ namespace Park_Go
             }
         }
 
-
         private void DateTimeField_Leave(object sender, EventArgs e)
         {
             TextBox textBox = sender as TextBox;
 
             if (textBox != null)
             {
-                // If the Year field is incomplete, automatically use 2026.
                 if (textBox == tbYearOut && textBox.Text.Length < 4)
                 {
                     textBox.Text = "2026";
@@ -325,100 +334,76 @@ namespace Park_Go
             }
         }
 
-
-        public UpdateForm()
+        private void UpdateFeePreview()
         {
-            InitializeComponent();
-            SetupPlaceholder(tbMonthOut, "MM");
-            SetupPlaceholder(tbDayOut, "DD");
-            SetupPlaceholder(tbYearOut, "YYYY");
-            SetupPlaceholder(tbHourOut, "HH");
-            SetupPlaceholder(tbMinuteOut, "MM");
-            tbMonthOut.KeyPress += NumbersOnly_KeyPress;
-            tbDayOut.KeyPress += NumbersOnly_KeyPress;
-            tbYearOut.KeyPress += NumbersOnly_KeyPress;
-
-            tbHourOut.KeyPress += NumbersOnly_KeyPress;
-            tbMinuteOut.KeyPress += NumbersOnly_KeyPress;
-
-
-            // Set the maximum number of digits for each field.
-            tbMonthOut.MaxLength = 2;
-            tbDayOut.MaxLength = 2;
-            tbYearOut.MaxLength = 4;
-            tbHourOut.MaxLength = 2;
-            tbMinuteOut.MaxLength = 2;
-
-            // Automatically move to the next field when the maximum
-            // number of digits has been entered.
-            tbMonthOut.TextChanged += DateTimeField_TextChanged;
-            tbDayOut.TextChanged += DateTimeField_TextChanged;
-            tbYearOut.TextChanged += DateTimeField_TextChanged;
-            tbHourOut.TextChanged += DateTimeField_TextChanged;
-            tbMinuteOut.TextChanged += DateTimeField_TextChanged;
-
-            // Automatically update the parking fee preview.
-            tbMonthOut.TextChanged += (s, e) => UpdateFeePreview();
-            tbDayOut.TextChanged += (s, e) => UpdateFeePreview();
-            tbYearOut.TextChanged += (s, e) => UpdateFeePreview();
-            tbHourOut.TextChanged += (s, e) => UpdateFeePreview();
-            tbMinuteOut.TextChanged += (s, e) => UpdateFeePreview();
-
-            cbPeriodOut.SelectedIndexChanged += (s, e) => UpdateFeePreview();
-
-
-            // Allow Enter to move to the next field.
-            tbMonthOut.KeyDown += MoveToNextField;
-            tbDayOut.KeyDown += MoveToNextField;
-            tbYearOut.KeyDown += MoveToNextField;
-            tbHourOut.KeyDown += MoveToNextField;
-            tbMinuteOut.KeyDown += MoveToNextField;
-
-            // Add leading zeros when leaving a field.
-            tbMonthOut.Leave += DateTimeField_Leave;
-            tbDayOut.Leave += DateTimeField_Leave;
-            tbHourOut.Leave += DateTimeField_Leave;
-            tbMinuteOut.Leave += DateTimeField_Leave;
-
-
-            shadow = new FormShadow(this);
-
-            this.Shown += (s, e) =>
+            if (string.IsNullOrWhiteSpace(tbMonthOut.Text) ||
+                string.IsNullOrWhiteSpace(tbDayOut.Text) ||
+                string.IsNullOrWhiteSpace(tbYearOut.Text) ||
+                string.IsNullOrWhiteSpace(tbHourOut.Text) ||
+                string.IsNullOrWhiteSpace(tbMinuteOut.Text) ||
+                tbMonthOut.Text == "MM" ||
+                tbDayOut.Text == "DD" ||
+                tbYearOut.Text == "YYYY" ||
+                tbHourOut.Text == "HH" ||
+                tbMinuteOut.Text == "MM" ||
+                cbPeriodOut.SelectedIndex == -1)
             {
-                shadow.ShowBehindTarget();
-            };
+                Output.Text = "Complete the date and time to preview fee.";
+                return;
+            }
 
-            this.FormBorderStyle = FormBorderStyle.None;
-            this.StartPosition = FormStartPosition.CenterParent;
+            try
+            {
+                int month = int.Parse(tbMonthOut.Text);
+                int day = int.Parse(tbDayOut.Text);
+                int year = int.Parse(tbYearOut.Text);
 
-            CreateCloseButton();
+                int hour = int.Parse(tbHourOut.Text);
+                int minute = int.Parse(tbMinuteOut.Text);
 
-            this.MouseDown += Form_MouseDown;
-            this.MouseMove += Form_MouseMove;
+                if (hour < 1 || hour > 12 || minute < 0 || minute > 59)
+                {
+                    Output.Text = "Please enter a valid time.";
+                    return;
+                }
 
-            label1.MouseDown += Form_MouseDown;
-            label1.MouseMove += Form_MouseMove;
+                string period = cbPeriodOut.Text;
 
-            label2.MouseDown += Form_MouseDown;
-            label2.MouseMove += Form_MouseMove;
+                if (period == "PM" && hour != 12)
+                    hour += 12;
+                else if (period == "AM" && hour == 12)
+                    hour = 0;
 
-            label3.MouseDown += Form_MouseDown;
-            label3.MouseMove += Form_MouseMove;
+                DateTime previewTimeOut = new DateTime(
+                    year, month, day, hour, minute, 0
+                );
 
-            MakeRounded(pnlPlate, 12);
-            MakeRounded(pnlTimeIn, 12);
-            MakeRounded(pnlTimeOut, 12);
-            MakeRounded(panelOutput, 12);
-            MakeRounded(btnUpdate, 14);
+                ParkingCalculator calculator = new ParkingCalculator();
 
-            MakeFormRounded(25);
-            this.Resize += (sender, e) => MakeFormRounded(20);
-            cbPeriodOut.DropDownStyle = ComboBoxStyle.DropDownList;
+                calculator.ValidateTime(originalTimeIn, previewTimeOut);
+
+                int hours = calculator.CalculateHours(
+                    originalTimeIn,
+                    previewTimeOut
+                );
+
+                double fee = calculator.CalculateFee(hours, originalVehicle);
+
+                Output.Text = "₱" + fee.ToString("0.00") +
+                              " (" + hours + " parking hours)";
+            }
+            catch (InvalidTimeException)
+            {
+                Output.Text = "Time-Out must be later than Time-In.";
+            }
+            catch (Exception)
+            {
+                Output.Text = "Please enter a valid date and time.";
+            }
         }
 
         private void btnUpdate_Click(object sender, EventArgs e)
         {
-            // Validate that all date and time fields are filled
             if (string.IsNullOrWhiteSpace(tbMonthOut.Text) ||
                 string.IsNullOrWhiteSpace(tbDayOut.Text) ||
                 string.IsNullOrWhiteSpace(tbYearOut.Text) ||
@@ -466,16 +451,13 @@ namespace Park_Go
                     return;
                 }
 
-                // Convert 12-hour time to 24-hour time
                 string period = cbPeriodOut.Text;
 
                 if (period == "PM" && hour != 12)
                     hour += 12;
-
                 else if (period == "AM" && hour == 12)
                     hour = 0;
 
-                // Create the Time-Out DateTime
                 UpdatedTimeOut = new DateTime(
                     year,
                     month,
@@ -485,18 +467,9 @@ namespace Park_Go
                     0
                 );
 
-                // Display the values being compared
-                MessageBox.Show(
-                    "Time-In: " + originalTimeIn.ToString("MM/dd/yyyy hh:mm tt") +
-                    "\nTime-Out: " + UpdatedTimeOut.ToString("MM/dd/yyyy hh:mm tt"),
-                    "Validation Test"
-                );
-
-                // Validate Time-Out before closing the form
                 ParkingCalculator calculator = new ParkingCalculator();
                 calculator.ValidateTime(originalTimeIn, UpdatedTimeOut);
 
-                // Close only if validation succeeds
                 this.DialogResult = DialogResult.OK;
                 this.Close();
             }
@@ -540,7 +513,6 @@ namespace Park_Go
 
         private void Output_Click(object sender, EventArgs e)
         {
-
         }
     }
 }

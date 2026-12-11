@@ -1,17 +1,15 @@
-﻿using ParkingLib;
-using System.Text.RegularExpressions;
+﻿
+using ParkingLib;
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace Park_Go
@@ -20,18 +18,22 @@ namespace Park_Go
     {
         DateTime timeIn;
         DateTime timeOut;
+
         ParkingCalculator parkingcalculator = new ParkingCalculator();
         List<ParkingRecord> records = new List<ParkingRecord>();
+
         private System.Windows.Forms.Timer timeInTimer =
             new System.Windows.Forms.Timer();
+
         FeeCalculatorDelegate feeCalculator;
         HoursCalculatorDelegate hoursCalculator;
         TimeValidatorDelegate timeValidator;
+
         private ParkingRecord contextMenuRecord;
         DatabaseHelper db = new DatabaseHelper();
+
         private bool IsValidPlateNumber(string plateNo, string vehicle)
         {
-            // Remove spaces and hyphens, then convert to uppercase.
             string plate = Regex.Replace(
                 plateNo.Trim().ToUpper(),
                 @"[\s-]",
@@ -40,24 +42,24 @@ namespace Park_Go
 
             string[] carPatterns =
             {
-            @"^[A-Z]{3}\d{2,4}$",  // Older and current four-wheel formats
-            @"^[A-Z]{2}[V-Z]\d{4}$", // Electric / hybrid
-            @"^[A-Z]T[XYZ]\d{4,5}$"  // Vintage
+                @"^[A-Z]{3}\d{2,4}$",
+                @"^[A-Z]{2}[V-Z]\d{4}$",
+                @"^[A-Z]T[XYZ]\d{4,5}$"
             };
 
             string[] motorcyclePatterns =
             {
-            @"^\d{3}[A-Z]{3}$",      // 123 ABC
-            @"^\d{3}[A-Z]{2}$",      // 111-AA
-            @"^[A-Z]\d{3}[A-Z]{2}$", // A 123 BC
-            @"^[A-Z]{2}\d{3}[A-Z]$", // AB 123 C
-            @"^\d[A-Z]{3}\d{2}$",    // 1 ABC 23
-            @"^[A-Z]\d{4}[A-Z]$",    // A 1234 C
-            @"^[A-Z]\d[A-Z]\d{3}$",  // A 1C 234
-            @"^[A-Z]\d{2}[A-Z]\d{2}$", // A 12C 34
-            @"^[A-Z]{2}\d{5}$",      // Older seven-character format
-            @"^[A-Z]\d{3}[V-Z][A-Z]$", // Electric / hybrid
-            @"^[A-Z]\d{3}T[XYZ]$"    // Vintage
+                @"^\d{3}[A-Z]{3}$",
+                @"^\d{3}[A-Z]{2}$",
+                @"^[A-Z]\d{3}[A-Z]{2}$",
+                @"^[A-Z]{2}\d{3}[A-Z]$",
+                @"^\d[A-Z]{3}\d{2}$",
+                @"^[A-Z]\d{4}[A-Z]$",
+                @"^[A-Z]\d[A-Z]\d{3}$",
+                @"^[A-Z]\d{2}[A-Z]\d{2}$",
+                @"^[A-Z]{2}\d{5}$",
+                @"^[A-Z]\d{3}[V-Z][A-Z]$",
+                @"^[A-Z]\d{3}T[XYZ]$"
             };
 
             string[] selectedPatterns;
@@ -89,7 +91,6 @@ namespace Park_Go
         private void SetupVehicleComboBox()
         {
             cbVehicle.DropDownStyle = ComboBoxStyle.DropDownList;
-
             cbVehicle.Items.Clear();
 
             cbVehicle.Items.Add("Select Vehicle");
@@ -131,6 +132,7 @@ namespace Park_Go
                 cbVehicle.SelectedIndex = 0;
             }
         }
+
         private void ResetVehicleComboBox()
         {
             if (cbVehicle.Items.Count == 0 ||
@@ -146,7 +148,8 @@ namespace Park_Go
         {
             ContextMenuStrip contextMenu = new ContextMenuStrip();
 
-            ToolStripMenuItem detailsItem = new ToolStripMenuItem("Details");
+            ToolStripMenuItem detailsItem =
+                new ToolStripMenuItem("Details");
 
             detailsItem.Click += (sender, e) =>
             {
@@ -156,8 +159,10 @@ namespace Park_Go
                 MessageBox.Show(
                     "Plate Number: " + contextMenuRecord.PlateNo +
                     "\nVehicle: " + contextMenuRecord.Vehicle +
-                    "\n\nTime-In Date: " + contextMenuRecord.TimeIn.ToString("MMMM dd, yyyy") +
-                    "\nTime-In Time: " + contextMenuRecord.TimeIn.ToString("hh:mm tt") +
+                    "\n\nTime-In Date: " +
+                    contextMenuRecord.TimeIn.ToString("MMMM dd, yyyy") +
+                    "\nTime-In Time: " +
+                    contextMenuRecord.TimeIn.ToString("hh:mm tt") +
                     "\n\nStatus: " + contextMenuRecord.Status,
                     "Vehicle Details",
                     MessageBoxButtons.OK,
@@ -188,15 +193,17 @@ namespace Park_Go
                         string plateNo =
                             row.Cells["colPlate"].Value.ToString();
 
-                        DateTime timeIn =
-                            Convert.ToDateTime(row.Cells["colTimeIn"].Value);
+                        DateTime selectedTimeIn =
+                            Convert.ToDateTime(
+                                row.Cells["colTimeIn"].Value
+                            );
 
                         contextMenuRecord = records.Find(
                             r => r.PlateNo.Equals(
                                 plateNo,
                                 StringComparison.OrdinalIgnoreCase
                             )
-                            && r.TimeIn == timeIn
+                            && r.TimeIn == selectedTimeIn
                         );
 
                         contextMenu.Show(dataGridView1, e.Location);
@@ -204,26 +211,25 @@ namespace Park_Go
                 }
             };
         }
+
         private void ClearGridSelection()
         {
             dataGridView1.ClearSelection();
             dataGridView1.CurrentCell = null;
         }
+
         private void StartTimeInClock()
         {
             UpdateTimeInDisplay();
 
             DateTime now = DateTime.Now;
 
-            // Synchronize the first update with the next minute
             timeInTimer.Interval =
                 ((60 - now.Second) * 1000) - now.Millisecond;
 
             timeInTimer.Tick += (sender, e) =>
             {
                 UpdateTimeInDisplay();
-
-                // Update every 60 seconds afterward
                 timeInTimer.Interval = 60000;
             };
 
@@ -242,16 +248,16 @@ namespace Park_Go
             tbMinuteIn.Text = now.ToString("mm");
             cbPerionIn.Text = now.ToString("tt");
         }
+
         private void ClearInput()
         {
             tbPlateNo.Text = tbPlateNo.Tag.ToString();
 
-            // Refresh date and time
             UpdateTimeInDisplay();
 
-            // Reset vehicle selection
             ResetVehicleComboBox();
         }
+
         private void SearchRecords()
         {
             string searchText = tbSearch.Text.Trim();
@@ -280,25 +286,24 @@ namespace Park_Go
                     ? "₱" + record.Fee.Value.ToString("0.00")
                     : "On Hold";
 
-                // Create an empty row first
                 int rowIndex = dataGridView1.Rows.Add();
 
                 DataGridViewRow row = dataGridView1.Rows[rowIndex];
 
-                // Assign values using the actual column names
                 row.Cells["colPlate"].Value = record.PlateNo;
                 row.Cells["colVehicle"].Value = record.Vehicle;
                 row.Cells["colHours"].Value = hoursText;
                 row.Cells["colFee"].Value = feeText;
                 row.Cells["colStatus"].Value = record.Status;
 
-                // Hidden columns
                 row.Cells["colTimeIn"].Value = record.TimeIn;
+
                 row.Cells["colTimeOut"].Value = record.TimeOut.HasValue
                     ? (object)record.TimeOut.Value
                     : null;
             }
         }
+
         private static void MakeRounded(Control c, int radius)
         {
             c.SizeChanged += (s, e) => ApplyRegion(c, radius);
@@ -307,15 +312,23 @@ namespace Park_Go
 
         private static void ApplyRegion(Control c, int radius)
         {
-            if (c.Width <= 0 || c.Height <= 0) return;
+            if (c.Width <= 0 || c.Height <= 0)
+                return;
 
             int d = radius * 2;
 
-            using (var path = new GraphicsPath())
+            using (GraphicsPath path = new GraphicsPath())
             {
                 path.AddArc(0, 0, d, d, 180, 90);
                 path.AddArc(c.Width - d, 0, d, d, 270, 90);
-                path.AddArc(c.Width - d, c.Height - d, d, d, 0, 90);
+                path.AddArc(
+                    c.Width - d,
+                    c.Height - d,
+                    d,
+                    d,
+                    0,
+                    90
+                );
                 path.AddArc(0, c.Height - d, d, d, 90, 90);
 
                 path.CloseFigure();
@@ -328,6 +341,7 @@ namespace Park_Go
             InitializeComponent();
 
             SetupGridContextMenu();
+
             this.MouseDown += (sender, e) => ClearGridSelection();
             panelOutput.MouseDown += (sender, e) => ClearGridSelection();
 
@@ -380,6 +394,7 @@ namespace Park_Go
             pnlVehicle.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             pnlTimeIn.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             pnlTimeOut.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+
             panelOutput.Anchor = AnchorStyles.Top | AnchorStyles.Left;
 
             // Input buttons
@@ -420,10 +435,8 @@ namespace Park_Go
                 {
                     db.EnsureStatusColumn();
 
-                    // Load saved parking records from SQL Server
                     records = db.GetAllParkingRecords();
 
-                    // Display records in the DataGridView
                     SearchRecords();
                 }
                 else
@@ -439,7 +452,8 @@ namespace Park_Go
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    "Something went wrong while connecting to the database.\n\n" + ex.Message,
+                    "Something went wrong while connecting to the database.\n\n"
+                    + ex.Message,
                     "Database Error",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error
@@ -466,10 +480,12 @@ namespace Park_Go
                 tb.Text = tb.Tag.ToString();
             }
         }
+
         private void Form1_Shown(object sender, EventArgs e)
         {
             this.ActiveControl = null;
         }
+
         private void Form1_Click_1(object sender, EventArgs e)
         {
             this.ActiveControl = null;
@@ -492,6 +508,8 @@ namespace Park_Go
                     return;
                 }
 
+                string plateNo = tbPlateNo.Text.Trim().ToUpperInvariant();
+
                 // Validate Vehicle
                 if (cbVehicle.SelectedIndex == -1 ||
                     cbVehicle.Text == "Select Vehicle")
@@ -505,7 +523,6 @@ namespace Park_Go
                     return;
                 }
 
-                string plateNo = tbPlateNo.Text.Trim();
                 string vehicle = cbVehicle.Text;
 
                 // Validate Plate Number Format
@@ -595,6 +612,7 @@ namespace Park_Go
                 );
             }
         }
+
         private void btnDelete_Click(object sender, EventArgs e)
         {
             if (dataGridView1.SelectedRows.Count == 0)
@@ -612,15 +630,17 @@ namespace Park_Go
 
             if (result == DialogResult.Yes)
             {
-                List<ParkingRecord> recordsToDelete = new List<ParkingRecord>();
+                List<ParkingRecord> recordsToDelete =
+                    new List<ParkingRecord>();
 
                 foreach (DataGridViewRow row in dataGridView1.SelectedRows)
                 {
                     if (!row.IsNewRow)
                     {
-                        string plateNo = row.Cells["colPlate"].Value.ToString();
+                        string plateNo =
+                            row.Cells["colPlate"].Value.ToString();
 
-                        DateTime timeIn = Convert.ToDateTime(
+                        DateTime selectedTimeIn = Convert.ToDateTime(
                             row.Cells["colTimeIn"].Value
                         );
 
@@ -628,7 +648,7 @@ namespace Park_Go
                             r => r.PlateNo.Equals(
                                 plateNo,
                                 StringComparison.OrdinalIgnoreCase
-                            ) && r.TimeIn == timeIn
+                            ) && r.TimeIn == selectedTimeIn
                         );
 
                         if (record != null)
@@ -655,7 +675,6 @@ namespace Park_Go
                         records.Remove(record);
                     }
 
-                    // Refresh the DataGridView
                     SearchRecords();
 
                     MessageBox.Show(
@@ -668,13 +687,13 @@ namespace Park_Go
                 catch (Exception ex)
                 {
                     MessageBox.Show(
-                        "An error occurred while deleting the records.\n\n" + ex.Message,
+                        "An error occurred while deleting the records.\n\n"
+                        + ex.Message,
                         "Delete Error",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Error
                     );
 
-                    // Reload records to keep the application synchronized
                     records = db.GetAllParkingRecords();
                     SearchRecords();
                 }
@@ -685,10 +704,12 @@ namespace Park_Go
         {
             SearchRecords();
         }
+
         private void btnClear_Click(object sender, EventArgs e)
         {
             ClearInput();
         }
+
         private void btnExport_Click(object sender, EventArgs e)
         {
             // Get only completed records
@@ -716,9 +737,15 @@ namespace Park_Go
             content.AppendLine("          PARK&GO TRANSACTION LOG");
             content.AppendLine("========================================");
             content.AppendLine();
-            content.AppendLine("Export Date: " + exportDate.ToString("MMMM dd, yyyy"));
-            content.AppendLine("Export Time: " + exportDate.ToString("hh:mm tt"));
-            content.AppendLine("Total Records: " + completedRecords.Count);
+            content.AppendLine(
+                "Export Date: " + exportDate.ToString("MMMM dd, yyyy")
+            );
+            content.AppendLine(
+                "Export Time: " + exportDate.ToString("hh:mm tt")
+            );
+            content.AppendLine(
+                "Total Records: " + completedRecords.Count
+            );
             content.AppendLine();
 
             int transactionNumber = 1;
@@ -730,10 +757,15 @@ namespace Park_Go
                 content.AppendLine("----------------------------------------");
                 content.AppendLine("Plate Number : " + record.PlateNo);
                 content.AppendLine("Vehicle Type : " + record.Vehicle);
-                content.AppendLine("Hours        : " + record.Hours.Value + " hours");
-                content.AppendLine("Fee          : ₱" + record.Fee.Value.ToString("0.00"));
+                content.AppendLine(
+                    "Hours        : " + record.Hours.Value + " hours"
+                );
+                content.AppendLine(
+                    "Fee          : ₱" + record.Fee.Value.ToString("0.00")
+                );
                 content.AppendLine("Status       : " + record.Status);
                 content.AppendLine();
+
                 transactionNumber++;
             }
 
@@ -762,7 +794,9 @@ namespace Park_Go
 
                     while (File.Exists(filePath))
                     {
-                        fileName = "ParkingLog_" + date + " (" + count + ").txt";
+                        fileName =
+                            "ParkingLog_" + date + " (" + count + ").txt";
+
                         filePath = Path.Combine(folderPath, fileName);
                         count++;
                     }
@@ -774,7 +808,8 @@ namespace Park_Go
                         btnExport.Enabled = true;
 
                         MessageBox.Show(
-                            "Logs exported successfully!\n\nSaved as: " + fileName,
+                            "Logs exported successfully!\n\nSaved as: "
+                            + fileName,
                             "Export Successful",
                             MessageBoxButtons.OK,
                             MessageBoxIcon.Information
@@ -788,7 +823,8 @@ namespace Park_Go
                         btnExport.Enabled = true;
 
                         MessageBox.Show(
-                            "Something went wrong while exporting the logs.\n\n" + ex.Message,
+                            "Something went wrong while exporting the logs.\n\n"
+                            + ex.Message,
                             "Export Error",
                             MessageBoxButtons.OK,
                             MessageBoxIcon.Error
@@ -798,8 +834,6 @@ namespace Park_Go
             });
 
             exportThread.IsBackground = true;
-
-            // Start exporting
             exportThread.Start();
         }
 
@@ -832,6 +866,7 @@ namespace Park_Go
             DataGridViewRow row = dataGridView1.SelectedRows[0];
 
             string plateNo = row.Cells["colPlate"].Value.ToString();
+
             DateTime selectedTimeIn = Convert.ToDateTime(
                 row.Cells["colTimeIn"].Value
             );
@@ -933,7 +968,8 @@ namespace Park_Go
                 catch (Exception ex)
                 {
                     MessageBox.Show(
-                        "Something went wrong during check-out.\n\n" + ex.Message,
+                        "Something went wrong during check-out.\n\n"
+                        + ex.Message,
                         "Error",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Error
@@ -942,97 +978,96 @@ namespace Park_Go
             }
         }
 
-
         private void button1_Click(object sender, EventArgs e)
         {
             string[,] sampleData =
             {
-        { "ABC 1234", "Car", "08:00", "11:00" },
-        { "XYZ 5678", "Motorcycle", "09:00", "11:00" },
-        { "DEF 9012", "Van", "07:00", "12:00" },
-        { "GHI 3456", "Car", "10:00", "14:00" },
-        { "JKL 7890", "Motorcycle", "08:00", "14:00" },
-        { "MNO 1234", "Car", "07:30", "10:30" },
-        { "PQR 5678", "Van", "08:00", "13:00" },
-        { "STU 9012", "Motorcycle", "09:15", "12:15" },
-        { "VWX 3456", "Car", "10:00", "15:30" },
-        { "YZA 7890", "Van", "06:30", "11:30" },
-        { "BCD 2468", "Motorcycle", "07:00", "09:00" },
-        { "EFG 1357", "Car", "08:45", "12:45" },
-        { "HIJ 8642", "Van", "09:00", "16:00" },
-        { "KLM 9753", "Motorcycle", "10:30", "14:30" },
-        { "NOP 1122", "Car", "06:00", "09:00" },
-        { "QRS 3344", "Van", "07:15", "12:15" },
-        { "TUV 5566", "Motorcycle", "08:30", "13:30" },
-        { "WXY 7788", "Car", "11:00", "17:00" },
-        { "ZAB 9900", "Van", "10:00", "14:00" },
-        { "CDE 2233", "Motorcycle", "06:45", "10:45" },
-        { "FGH 4455", "Car", "09:30", "16:30" },
-        { "IJK 6677", "Van", "08:15", "15:15" },
-        { "LMN 8899", "Motorcycle", "11:00", "16:00" },
-        { "OPQ 1010", "Car", "07:00", "13:00" },
-        { "RST 2020", "Van", "09:45", "17:45" },
-        { "UVW 3141", "Car", "06:00", "09:30" },
-        { "XYZ 2718", "Motorcycle", "07:15", "10:15" },
-        { "ABC 1618", "Van", "08:00", "14:00" },
-        { "DEF 1414", "Car", "09:30", "13:30" },
-        { "GHI 1212", "Motorcycle", "10:00", "12:00" },
-        { "JKL 3434", "Van", "06:45", "11:45" },
-        { "MNP 5656", "Car", "07:30", "12:30" },
-        { "QRS 7878", "Motorcycle", "08:15", "15:15" },
-        { "TUV 9090", "Van", "09:00", "17:00" },
-        { "WXY 1123", "Car", "10:30", "16:30" },
-        { "ZAB 4456", "Motorcycle", "06:30", "09:30" },
-        { "CDE 7789", "Van", "07:00", "13:00" },
-        { "FGH 9901", "Car", "08:45", "11:45" },
-        { "IJK 2234", "Motorcycle", "09:15", "14:15" },
-        { "LMN 5567", "Van", "10:00", "15:00" },
-        { "OPQ 8890", "Car", "06:15", "12:15" },
-        { "RST 1357", "Motorcycle", "07:45", "11:45" },
-        { "UVW 2468", "Van", "08:30", "16:30" },
-        { "XYZ 3579", "Car", "09:00", "14:00" },
-        { "ABC 4680", "Motorcycle", "10:15", "13:15" },
-        { "DEF 5791", "Van", "06:00", "10:00" },
-        { "GHI 6802", "Car", "07:15", "15:15" },
-        { "JKL 7913", "Motorcycle", "08:00", "12:00" },
-        { "MNP 8024", "Van", "09:30", "16:30" },
-        { "QRS 9135", "Car", "10:45", "13:45" },
-        { "TUV 0246", "Motorcycle", "06:30", "11:30" },
-        { "WXY 1358", "Van", "07:30", "14:30" },
-        { "ZAB 2469", "Car", "08:15", "17:15" },
-        { "CDE 3570", "Motorcycle", "09:45", "12:45" },
-        { "FGH 4681", "Van", "10:30", "17:30" },
-        { "MNO 2468", "Car", "07:00", "10:00" },
-        { "PQR 1357", "Motorcycle", "08:30", "12:00" },
-        { "STU 8642", "Van", "06:00", "11:00" },
-        { "VWX 9753", "Car", "09:00", "13:30" },
-        { "YZA 1122", "Motorcycle", "10:00", "12:15" },
-        { "BCD 3344", "Van", "07:30", "14:00" },
-        { "EFG 5566", "Car", "11:00", "15:00" },
-        { "HIJ 7788", "Motorcycle", "06:30", "09:00" },
-        { "KLM 9900", "Car", "08:00", "16:00" },
-        { "NOP 2233", "Van", "09:30", "14:30" },
-        { "QRS 4455", "Motorcycle", "12:00", "15:00" },
-        { "TUV 6677", "Car", "07:15", "11:45" },
-        { "WXY 8899", "Van", "06:45", "12:15" },
-        { "ZAB 1010", "Motorcycle", "13:00", "17:00" },
-        { "CDE 2020", "Car", "10:30", "14:00" },
-        { "FGH 3030", "Van", "08:15", "13:45" },
-        { "IJK 4040", "Motorcycle", "09:45", "12:30" },
-        { "LMN 5050", "Car", "06:00", "10:00" },
-        { "OPQ 6060", "Van", "11:30", "16:30" },
-        { "RST 7070", "Motorcycle", "07:45", "11:15" },
-        { "UVW 8080", "Car", "12:30", "17:30" },
-        { "XYZ 9090", "Van", "08:00", "15:00" },
-        { "ABC 1212", "Motorcycle", "10:15", "13:45" },
-        { "DEF 3434", "Car", "09:15", "12:45" },
-        { "GHI 5656", "Van", "07:00", "13:00" },
-        { "JKL 7878", "Motorcycle", "11:00", "14:30" },
-        { "MNO 9091", "Car", "13:15", "17:45" },
-        { "PQR 1123", "Van", "06:30", "10:30" },
-        { "STU 4456", "Motorcycle", "08:45", "12:15" },
-        { "VWX 7789", "Car", "07:30", "16:00" }
-    };
+                { "ABC 1234", "Car", "08:00", "11:00" },
+                { "XYZ 5678", "Motorcycle", "09:00", "11:00" },
+                { "DEF 9012", "Van", "07:00", "12:00" },
+                { "GHI 3456", "Car", "10:00", "14:00" },
+                { "JKL 7890", "Motorcycle", "08:00", "14:00" },
+                { "MNO 1234", "Car", "07:30", "10:30" },
+                { "PQR 5678", "Van", "08:00", "13:00" },
+                { "STU 9012", "Motorcycle", "09:15", "12:15" },
+                { "VWX 3456", "Car", "10:00", "15:30" },
+                { "YZA 7890", "Van", "06:30", "11:30" },
+                { "BCD 2468", "Motorcycle", "07:00", "09:00" },
+                { "EFG 1357", "Car", "08:45", "12:45" },
+                { "HIJ 8642", "Van", "09:00", "16:00" },
+                { "KLM 9753", "Motorcycle", "10:30", "14:30" },
+                { "NOP 1122", "Car", "06:00", "09:00" },
+                { "QRS 3344", "Van", "07:15", "12:15" },
+                { "TUV 5566", "Motorcycle", "08:30", "13:30" },
+                { "WXY 7788", "Car", "11:00", "17:00" },
+                { "ZAB 9900", "Van", "10:00", "14:00" },
+                { "CDE 2233", "Motorcycle", "06:45", "10:45" },
+                { "FGH 4455", "Car", "09:30", "16:30" },
+                { "IJK 6677", "Van", "08:15", "15:15" },
+                { "LMN 8899", "Motorcycle", "11:00", "16:00" },
+                { "OPQ 1010", "Car", "07:00", "13:00" },
+                { "RST 2020", "Van", "09:45", "17:45" },
+                { "UVW 3141", "Car", "06:00", "09:30" },
+                { "XYZ 2718", "Motorcycle", "07:15", "10:15" },
+                { "ABC 1618", "Van", "08:00", "14:00" },
+                { "DEF 1414", "Car", "09:30", "13:30" },
+                { "GHI 1212", "Motorcycle", "10:00", "12:00" },
+                { "JKL 3434", "Van", "06:45", "11:45" },
+                { "MNP 5656", "Car", "07:30", "12:30" },
+                { "QRS 7878", "Motorcycle", "08:15", "15:15" },
+                { "TUV 9090", "Van", "09:00", "17:00" },
+                { "WXY 1123", "Car", "10:30", "16:30" },
+                { "ZAB 4456", "Motorcycle", "06:30", "09:30" },
+                { "CDE 7789", "Van", "07:00", "13:00" },
+                { "FGH 9901", "Car", "08:45", "11:45" },
+                { "IJK 2234", "Motorcycle", "09:15", "14:15" },
+                { "LMN 5567", "Van", "10:00", "15:00" },
+                { "OPQ 8890", "Car", "06:15", "12:15" },
+                { "RST 1357", "Motorcycle", "07:45", "11:45" },
+                { "UVW 2468", "Van", "08:30", "16:30" },
+                { "XYZ 3579", "Car", "09:00", "14:00" },
+                { "ABC 4680", "Motorcycle", "10:15", "13:15" },
+                { "DEF 5791", "Van", "06:00", "10:00" },
+                { "GHI 6802", "Car", "07:15", "15:15" },
+                { "JKL 7913", "Motorcycle", "08:00", "12:00" },
+                { "MNP 8024", "Van", "09:30", "16:30" },
+                { "QRS 9135", "Car", "10:45", "13:45" },
+                { "TUV 0246", "Motorcycle", "06:30", "11:30" },
+                { "WXY 1358", "Van", "07:30", "14:30" },
+                { "ZAB 2469", "Car", "08:15", "17:15" },
+                { "CDE 3570", "Motorcycle", "09:45", "12:45" },
+                { "FGH 4681", "Van", "10:30", "17:30" },
+                { "MNO 2468", "Car", "07:00", "10:00" },
+                { "PQR 1357", "Motorcycle", "08:30", "12:00" },
+                { "STU 8642", "Van", "06:00", "11:00" },
+                { "VWX 9753", "Car", "09:00", "13:30" },
+                { "YZA 1122", "Motorcycle", "10:00", "12:15" },
+                { "BCD 3344", "Van", "07:30", "14:00" },
+                { "EFG 5566", "Car", "11:00", "15:00" },
+                { "HIJ 7788", "Motorcycle", "06:30", "09:00" },
+                { "KLM 9900", "Car", "08:00", "16:00" },
+                { "NOP 2233", "Van", "09:30", "14:30" },
+                { "QRS 4455", "Motorcycle", "12:00", "15:00" },
+                { "TUV 6677", "Car", "07:15", "11:45" },
+                { "WXY 8899", "Van", "06:45", "12:15" },
+                { "ZAB 1010", "Motorcycle", "13:00", "17:00" },
+                { "CDE 2020", "Car", "10:30", "14:00" },
+                { "FGH 3030", "Van", "08:15", "13:45" },
+                { "IJK 4040", "Motorcycle", "09:45", "12:30" },
+                { "LMN 5050", "Car", "06:00", "10:00" },
+                { "OPQ 6060", "Van", "11:30", "16:30" },
+                { "RST 7070", "Motorcycle", "07:45", "11:15" },
+                { "UVW 8080", "Car", "12:30", "17:30" },
+                { "XYZ 9090", "Van", "08:00", "15:00" },
+                { "ABC 1212", "Motorcycle", "10:15", "13:45" },
+                { "DEF 3434", "Car", "09:15", "12:45" },
+                { "GHI 5656", "Van", "07:00", "13:00" },
+                { "JKL 7878", "Motorcycle", "11:00", "14:30" },
+                { "MNO 9091", "Car", "13:15", "17:45" },
+                { "PQR 1123", "Van", "06:30", "10:30" },
+                { "STU 4456", "Motorcycle", "08:45", "12:15" },
+                { "VWX 7789", "Car", "07:30", "16:00" }
+            };
 
             try
             {
@@ -1046,7 +1081,7 @@ namespace Park_Go
                     string timeInText = sampleData[i, 2];
                     string timeOutText = sampleData[i, 3];
 
-                    // Check for duplicate plate numbers.
+                    // Check for duplicate plate numbers
                     List<ParkingRecord> duplicateRecords = records.FindAll(
                         record => record.PlateNo.Equals(
                             plateNo,
@@ -1060,8 +1095,8 @@ namespace Park_Go
                         continue;
                     }
 
-                    // Set Time-In to today's date.
-                    DateTime timeIn = DateTime.Today.Add(
+                    // Set Time-In to today's date
+                    DateTime sampleTimeIn = DateTime.Today.Add(
                         DateTime.ParseExact(
                             timeInText,
                             "HH:mm",
@@ -1069,18 +1104,17 @@ namespace Park_Go
                         ).TimeOfDay
                     );
 
-                    // Every third record will be On Hold.
+                    // Every third record will be On Hold
                     bool isCompleted = (i % 3 != 0);
 
-                    DateTime? timeOut = null;
+                    DateTime? sampleTimeOut = null;
                     int? hours = null;
                     double? fee = null;
                     string status = "On Hold";
 
-                    // Calculate only if the record is Completed.
                     if (isCompleted)
                     {
-                        timeOut = DateTime.Today.Add(
+                        sampleTimeOut = DateTime.Today.Add(
                             DateTime.ParseExact(
                                 timeOutText,
                                 "HH:mm",
@@ -1088,36 +1122,34 @@ namespace Park_Go
                             ).TimeOfDay
                         );
 
-                        // Calculate hours using the 30-minute grace period.
-                        hours = hoursCalculator(timeIn, timeOut.Value);
+                        hours = hoursCalculator(
+                            sampleTimeIn,
+                            sampleTimeOut.Value
+                        );
 
-                        // Calculate fee using vehicle-specific pricing.
                         fee = feeCalculator(hours.Value, vehicle);
-
                         status = "Completed";
                     }
 
-                    // Create a new ParkingRecord.
                     ParkingRecord newRecord = new ParkingRecord();
 
                     newRecord.PlateNo = plateNo;
                     newRecord.Vehicle = vehicle;
-                    newRecord.TimeIn = timeIn;
-                    newRecord.TimeOut = timeOut;
+                    newRecord.TimeIn = sampleTimeIn;
+                    newRecord.TimeOut = sampleTimeOut;
                     newRecord.Hours = hours;
                     newRecord.Fee = fee;
                     newRecord.Status = status;
 
-                    // Save to SQL Server.
+                    // Save to SQL Server
                     db.AddParkingRecord(newRecord);
 
-                    // Add to the in-memory List.
+                    // Add to the in-memory List
                     records.Add(newRecord);
 
                     addedRecords++;
                 }
 
-                // Refresh the DataGridView.
                 SearchRecords();
                 dataGridView1.ClearSelection();
 
@@ -1132,7 +1164,6 @@ namespace Park_Go
             }
             catch (Exception ex)
             {
-                // Reload records in case an insertion failed.
                 try
                 {
                     records = db.GetAllParkingRecords();
@@ -1189,17 +1220,21 @@ namespace Park_Go
 
             string plateNo = row.Cells["colPlate"].Value.ToString();
 
-            // Find the selected parking record
+            DateTime selectedTimeIn = Convert.ToDateTime(
+                row.Cells["colTimeIn"].Value
+            );
+
+            // Find the exact selected parking record
             ParkingRecord record = records.Find(
                 r => r.PlateNo.Equals(
                     plateNo,
                     StringComparison.OrdinalIgnoreCase
                 ) &&
+                r.TimeIn == selectedTimeIn &&
                 r.Status == "Completed" &&
                 r.TimeOut != null
             );
 
-            // Make sure the vehicle has already checked out
             if (record == null)
             {
                 MessageBox.Show(
@@ -1225,14 +1260,13 @@ namespace Park_Go
 
             receipt.ShowDialog();
         }
+
         private void cbPeriodIn_SelectedIndexChanged(object sender, EventArgs e)
         {
-
         }
 
         private void label1_Click(object sender, EventArgs e)
         {
-
         }
     }
 }
