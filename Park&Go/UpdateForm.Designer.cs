@@ -40,14 +40,14 @@ namespace Park_Go
             this.panelOutput = new System.Windows.Forms.Panel();
             this.Output = new System.Windows.Forms.Label();
             this.btnUpdate = new System.Windows.Forms.Button();
-
             this.pnlPlate.SuspendLayout();
             this.pnlTimeIn.SuspendLayout();
             this.pnlTimeOut.SuspendLayout();
             this.panelOutput.SuspendLayout();
             this.SuspendLayout();
-
+            // 
             // label2
+            // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Sylfaen", 9.75F);
             this.label2.Location = new System.Drawing.Point(31, 36);
@@ -55,8 +55,9 @@ namespace Park_Go
             this.label2.Size = new System.Drawing.Size(95, 18);
             this.label2.TabIndex = 8;
             this.label2.Text = "Parking Fee Log";
-
+            // 
             // label1
+            // 
             this.label1.AutoSize = true;
             this.label1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.label1.Font = new System.Drawing.Font("Georgia", 21.75F, System.Drawing.FontStyle.Bold);
@@ -67,8 +68,9 @@ namespace Park_Go
             this.label1.Text = "Park&Go";
             this.label1.UseCompatibleTextRendering = true;
             this.label1.UseMnemonic = false;
-
+            // 
             // label3
+            // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Sylfaen", 20.25F, System.Drawing.FontStyle.Bold);
             this.label3.Location = new System.Drawing.Point(108, 63);
@@ -76,17 +78,19 @@ namespace Park_Go
             this.label3.Size = new System.Drawing.Size(158, 70);
             this.label3.TabIndex = 13;
             this.label3.Text = "Parking Fee\r\n   Time-Out";
-
+            // 
             // pnlPlate
-            this.pnlPlate.BackColor = System.Drawing.Color.FromArgb(166, 166, 166);
+            // 
+            this.pnlPlate.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(166)))), ((int)(((byte)(166)))), ((int)(((byte)(166)))));
             this.pnlPlate.Controls.Add(this.tbPlateNo);
             this.pnlPlate.Location = new System.Drawing.Point(105, 145);
             this.pnlPlate.Name = "pnlPlate";
             this.pnlPlate.Size = new System.Drawing.Size(161, 41);
             this.pnlPlate.TabIndex = 23;
-
+            // 
             // tbPlateNo
-            this.tbPlateNo.BackColor = System.Drawing.Color.FromArgb(166, 166, 166);
+            // 
+            this.tbPlateNo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(166)))), ((int)(((byte)(166)))), ((int)(((byte)(166)))));
             this.tbPlateNo.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.tbPlateNo.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.tbPlateNo.Font = new System.Drawing.Font("Segoe UI", 13F);
@@ -95,13 +99,15 @@ namespace Park_Go
             this.tbPlateNo.MaxLength = 12;
             this.tbPlateNo.Multiline = true;
             this.tbPlateNo.Name = "tbPlateNo";
+            this.tbPlateNo.ReadOnly = true;
             this.tbPlateNo.Size = new System.Drawing.Size(113, 32);
             this.tbPlateNo.TabIndex = 0;
             this.tbPlateNo.Tag = "PLATE NO.";
             this.tbPlateNo.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-
+            // 
             // pnlTimeIn
-            this.pnlTimeIn.BackColor = System.Drawing.Color.FromArgb(166, 166, 166);
+            // 
+            this.pnlTimeIn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(166)))), ((int)(((byte)(166)))), ((int)(((byte)(166)))));
             this.pnlTimeIn.Controls.Add(this.lblTimeOut);
             this.pnlTimeIn.Controls.Add(this.tbHourOut);
             this.pnlTimeIn.Controls.Add(this.lblColonOut);
@@ -111,8 +117,9 @@ namespace Park_Go
             this.pnlTimeIn.Name = "pnlTimeIn";
             this.pnlTimeIn.Size = new System.Drawing.Size(326, 48);
             this.pnlTimeIn.TabIndex = 24;
-
+            // 
             // lblTimeOut
+            // 
             this.lblTimeOut.AutoSize = true;
             this.lblTimeOut.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.lblTimeOut.Location = new System.Drawing.Point(10, 14);
@@ -120,9 +127,10 @@ namespace Park_Go
             this.lblTimeOut.Size = new System.Drawing.Size(68, 19);
             this.lblTimeOut.TabIndex = 0;
             this.lblTimeOut.Text = "Time-Out";
-
+            // 
             // tbHourOut
-            this.tbHourOut.BackColor = System.Drawing.Color.FromArgb(166, 166, 166);
+            // 
+            this.tbHourOut.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(166)))), ((int)(((byte)(166)))), ((int)(((byte)(166)))));
             this.tbHourOut.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.tbHourOut.Font = new System.Drawing.Font("Segoe UI", 13F);
             this.tbHourOut.Location = new System.Drawing.Point(145, 12);
@@ -131,8 +139,9 @@ namespace Park_Go
             this.tbHourOut.Size = new System.Drawing.Size(30, 24);
             this.tbHourOut.TabIndex = 3;
             this.tbHourOut.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-
+            // 
             // lblColonOut
+            // 
             this.lblColonOut.AutoSize = true;
             this.lblColonOut.Font = new System.Drawing.Font("Segoe UI", 13F);
             this.lblColonOut.Location = new System.Drawing.Point(176, 10);
@@ -140,9 +149,10 @@ namespace Park_Go
             this.lblColonOut.Size = new System.Drawing.Size(16, 25);
             this.lblColonOut.TabIndex = 2;
             this.lblColonOut.Text = ":";
-
+            // 
             // tbMinuteOut
-            this.tbMinuteOut.BackColor = System.Drawing.Color.FromArgb(166, 166, 166);
+            // 
+            this.tbMinuteOut.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(166)))), ((int)(((byte)(166)))), ((int)(((byte)(166)))));
             this.tbMinuteOut.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.tbMinuteOut.Font = new System.Drawing.Font("Segoe UI", 13F);
             this.tbMinuteOut.Location = new System.Drawing.Point(194, 12);
@@ -151,23 +161,24 @@ namespace Park_Go
             this.tbMinuteOut.Size = new System.Drawing.Size(30, 24);
             this.tbMinuteOut.TabIndex = 4;
             this.tbMinuteOut.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-
+            // 
             // cbPeriodOut
-            this.cbPeriodOut.BackColor = System.Drawing.Color.FromArgb(166, 166, 166);
+            // 
+            this.cbPeriodOut.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(166)))), ((int)(((byte)(166)))), ((int)(((byte)(166)))));
             this.cbPeriodOut.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbPeriodOut.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.cbPeriodOut.FormattingEnabled = true;
             this.cbPeriodOut.Items.AddRange(new object[] {
-                "AM",
-                "PM"
-            });
+            "AM",
+            "PM"});
             this.cbPeriodOut.Location = new System.Drawing.Point(236, 12);
             this.cbPeriodOut.Name = "cbPeriodOut";
             this.cbPeriodOut.Size = new System.Drawing.Size(55, 23);
             this.cbPeriodOut.TabIndex = 5;
-
+            // 
             // pnlTimeOut
-            this.pnlTimeOut.BackColor = System.Drawing.Color.FromArgb(166, 166, 166);
+            // 
+            this.pnlTimeOut.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(166)))), ((int)(((byte)(166)))), ((int)(((byte)(166)))));
             this.pnlTimeOut.Controls.Add(this.lblTimeOutDate);
             this.pnlTimeOut.Controls.Add(this.tbMonthOut);
             this.pnlTimeOut.Controls.Add(this.lblSlash1);
@@ -178,8 +189,9 @@ namespace Park_Go
             this.pnlTimeOut.Name = "pnlTimeOut";
             this.pnlTimeOut.Size = new System.Drawing.Size(326, 48);
             this.pnlTimeOut.TabIndex = 25;
-
+            // 
             // lblTimeOutDate
+            // 
             this.lblTimeOutDate.AutoSize = true;
             this.lblTimeOutDate.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.lblTimeOutDate.Location = new System.Drawing.Point(10, 14);
@@ -187,9 +199,10 @@ namespace Park_Go
             this.lblTimeOutDate.Size = new System.Drawing.Size(101, 19);
             this.lblTimeOutDate.TabIndex = 0;
             this.lblTimeOutDate.Text = "Time-Out Date";
-
+            // 
             // tbMonthOut
-            this.tbMonthOut.BackColor = System.Drawing.Color.FromArgb(166, 166, 166);
+            // 
+            this.tbMonthOut.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(166)))), ((int)(((byte)(166)))), ((int)(((byte)(166)))));
             this.tbMonthOut.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.tbMonthOut.Font = new System.Drawing.Font("Segoe UI", 13F);
             this.tbMonthOut.Location = new System.Drawing.Point(145, 12);
@@ -198,8 +211,9 @@ namespace Park_Go
             this.tbMonthOut.Size = new System.Drawing.Size(30, 24);
             this.tbMonthOut.TabIndex = 0;
             this.tbMonthOut.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-
+            // 
             // lblSlash1
+            // 
             this.lblSlash1.AutoSize = true;
             this.lblSlash1.Font = new System.Drawing.Font("Segoe UI", 13F);
             this.lblSlash1.Location = new System.Drawing.Point(176, 10);
@@ -207,9 +221,10 @@ namespace Park_Go
             this.lblSlash1.Size = new System.Drawing.Size(19, 25);
             this.lblSlash1.TabIndex = 2;
             this.lblSlash1.Text = "/";
-
+            // 
             // tbDayOut
-            this.tbDayOut.BackColor = System.Drawing.Color.FromArgb(166, 166, 166);
+            // 
+            this.tbDayOut.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(166)))), ((int)(((byte)(166)))), ((int)(((byte)(166)))));
             this.tbDayOut.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.tbDayOut.Font = new System.Drawing.Font("Segoe UI", 13F);
             this.tbDayOut.Location = new System.Drawing.Point(194, 12);
@@ -218,8 +233,9 @@ namespace Park_Go
             this.tbDayOut.Size = new System.Drawing.Size(30, 24);
             this.tbDayOut.TabIndex = 1;
             this.tbDayOut.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-
+            // 
             // lblSlash2
+            // 
             this.lblSlash2.AutoSize = true;
             this.lblSlash2.Font = new System.Drawing.Font("Segoe UI", 13F);
             this.lblSlash2.Location = new System.Drawing.Point(225, 10);
@@ -227,9 +243,10 @@ namespace Park_Go
             this.lblSlash2.Size = new System.Drawing.Size(19, 25);
             this.lblSlash2.TabIndex = 4;
             this.lblSlash2.Text = "/";
-
+            // 
             // tbYearOut
-            this.tbYearOut.BackColor = System.Drawing.Color.FromArgb(166, 166, 166);
+            // 
+            this.tbYearOut.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(166)))), ((int)(((byte)(166)))), ((int)(((byte)(166)))));
             this.tbYearOut.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.tbYearOut.Font = new System.Drawing.Font("Segoe UI", 13F);
             this.tbYearOut.Location = new System.Drawing.Point(243, 12);
@@ -238,16 +255,18 @@ namespace Park_Go
             this.tbYearOut.Size = new System.Drawing.Size(55, 24);
             this.tbYearOut.TabIndex = 2;
             this.tbYearOut.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-
+            // 
             // panelOutput
-            this.panelOutput.BackColor = System.Drawing.Color.FromArgb(166, 166, 166);
+            // 
+            this.panelOutput.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(166)))), ((int)(((byte)(166)))), ((int)(((byte)(166)))));
             this.panelOutput.Controls.Add(this.Output);
             this.panelOutput.Location = new System.Drawing.Point(25, 347);
             this.panelOutput.Name = "panelOutput";
             this.panelOutput.Size = new System.Drawing.Size(176, 53);
             this.panelOutput.TabIndex = 27;
-
+            // 
             // Output
+            // 
             this.Output.AutoSize = true;
             this.Output.BackColor = System.Drawing.Color.Transparent;
             this.Output.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
@@ -258,9 +277,10 @@ namespace Park_Go
             this.Output.TabIndex = 0;
             this.Output.Text = "Ready for check-out";
             this.Output.Click += new System.EventHandler(this.Output_Click);
-
+            // 
             // btnUpdate
-            this.btnUpdate.BackColor = System.Drawing.Color.FromArgb(255, 119, 34);
+            // 
+            this.btnUpdate.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(119)))), ((int)(((byte)(34)))));
             this.btnUpdate.FlatAppearance.BorderSize = 0;
             this.btnUpdate.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnUpdate.Font = new System.Drawing.Font("Segoe UI", 18F);
@@ -272,11 +292,12 @@ namespace Park_Go
             this.btnUpdate.Text = "Time-Out";
             this.btnUpdate.UseVisualStyleBackColor = false;
             this.btnUpdate.Click += new System.EventHandler(this.btnUpdate_Click);
-
+            // 
             // UpdateForm
+            // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(217, 217, 217);
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(217)))), ((int)(((byte)(217)))));
             this.ClientSize = new System.Drawing.Size(379, 424);
             this.Controls.Add(this.btnUpdate);
             this.Controls.Add(this.panelOutput);
@@ -295,7 +316,6 @@ namespace Park_Go
             this.Load += new System.EventHandler(this.UpdateForm_Load);
             this.Shown += new System.EventHandler(this.UpdateForm_Shown);
             this.Click += new System.EventHandler(this.UpdateForm_Click);
-
             this.pnlPlate.ResumeLayout(false);
             this.pnlPlate.PerformLayout();
             this.pnlTimeIn.ResumeLayout(false);
@@ -306,6 +326,7 @@ namespace Park_Go
             this.panelOutput.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
+
         }
 
         #endregion

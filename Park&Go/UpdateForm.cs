@@ -348,7 +348,7 @@ namespace Park_Go
                 tbMinuteOut.Text == "MM" ||
                 cbPeriodOut.SelectedIndex == -1)
             {
-                Output.Text = "Complete the date and time to preview fee.";
+                Output.Text = "Total: ";
                 return;
             }
 
@@ -363,7 +363,7 @@ namespace Park_Go
 
                 if (hour < 1 || hour > 12 || minute < 0 || minute > 59)
                 {
-                    Output.Text = "Please enter a valid time.";
+                    Output.Text = "Total: ";
                     return;
                 }
 
@@ -389,16 +389,15 @@ namespace Park_Go
 
                 double fee = calculator.CalculateFee(hours, originalVehicle);
 
-                Output.Text = "₱" + fee.ToString("0.00") +
-                              " (" + hours + " parking hours)";
+                Output.Text = "Total: ₱" + fee.ToString("0.00") +"\n" + hours + " hours" ;
             }
             catch (InvalidTimeException)
             {
-                Output.Text = "Time-Out must be later than Time-In.";
+                Output.Text = "Total: ";
             }
             catch (Exception)
             {
-                Output.Text = "Please enter a valid date and time.";
+                Output.Text = "Total: ";
             }
         }
 
