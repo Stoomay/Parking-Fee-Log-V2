@@ -117,16 +117,28 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <metadata name="Column1.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
+  <metadata name="toolTip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>17, 17</value>
   </metadata>
-  <metadata name="Column2.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="Column3.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="Column4.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="pictureBox1.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
+        vgAADr4B6kKxwAAAABl0RVh0U29mdHdhcmUAUGFpbnQuTkVUIDUuMS4xMhMBR3QAAAJcSURBVFhH7ZQ5
+        i1pRFMcvQ5JmSJMiTaYLlgNp5kMoLmgQRdTCfdeIqOO+7wvunYWBDMKk0SaYT5A2qfMFkmYgRUiR3Jz/
+        RUMYmEbNkOL94PHe4917zzn/8z+PSUhISPz35HI5lslkWKFQYJVKRVx3gbUymYxls1lWLpfFnoOZTqfM
+        ZrOxWq2mWK1WJ71eTxx+m1KpxNxuN0smk2w8Hj+ezWanzWbzsCQoqDgwFouFg8Egpwr7dGeccxHwb/AO
+        paj6i3A4/IX2vI1EIqzf729X7AESGI1GZ1TZV6VSyZ1O53cESCQSItiOneSkzjkFvVGr1dxsNvNisXiJ
+        tXtTr9fZYDA4o2o+63Q6rlKpOClw02q1ziFtOp1mkLnRaIj1tO7aYDCIdX6/n5Mql6lUSnzbCySAQBTg
+        mc/n+4TK9Ho9D4VC1/gOheCJzWbziBS5slqtXKFQcPIMqn+FFsznc3HW3sTjceEDSuSFw+EQAUwmEyfZ
+        r8gLJ/l8HvInqD1cLpdzi8XCSZllNBplnU7njzoHMRwOmdfrRRKvd1Xa7XZOI/mGVNIEAoFvkB3qUMIf
+        aAKeVqtVhuSOAsnJ2u22eCZTLYxGo+izy+XiHo/nF/yh0Wg4Vf2TWvIchrw9JQeDQ/ETmkwmT6i3HxEU
+        nkBgrVbLySOcqrbSnS0Wi+2uI4Nxgxo0BS9JdqECxpOU+EEVGzGalCDrdrvbHf8IjB+pYYYPYDoK3MC8
+        YySP1ve7wOjt/EBqvKfg7+h3fQrTQaF7Af8HyLxcLh+u1+sHeEdr7hXygbgQHJeEhITEfjD2G+NnQyAc
+        j8fxAAAAAElFTkSuQmCC
+</value>
+  </data>
+  <metadata name="colStatus.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
   <metadata name="colTimeIn.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
@@ -135,20 +147,7 @@
   <metadata name="colTimeOut.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
-  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
-  <data name="btnDelete.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAAKQAAADJCAYAAACt35nFAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        vAAADrwBlbxySQAAAhRJREFUeF7t0jEBADAMwKDZqH9pE9LayMGBA96fWagQkhQhSRGSFCFJEZIUIUkR
-        khQhSRGSFCFJEZIUIUkRkhQhSRGSFCFJEZIUIUkRkhQhSRGSFCFJEZIUIUkRkhQhSRGSFCFJEZIUIUkR
-        khQhSRGSFCFJEZIUIUkRkhQhSRGSFCFJEZIUIUkRkhQhSRGSFCFJEZIUIUkRkhQhSRGSFCFJEZIUIUkR
-        khQhSRGSFCFJEZIUIUkRkhQhSRGSFCFJEZIUIUkRkhQhSRGSFCFJEZIUIUkRkhQhSRGSFCFJEZIUIUkR
-        khQhSRGSFCFJEZIUIUkRkhQhSRGSFCFJEZIUIUkRkhQhSRGSFCFJEZIUIUkRkhQhSRGSFCFJEZIUIUkR
-        khQhSRGSFCFJEZIUIUkRkhQhSRGSFCFJEZIUIUkRkhQhSRGSFCFJEZIUIUkRkhQhSRGSFCFJEZIUIUkR
-        khQhSRGSFCFJEZIUIUkRkhQhSRGSFCFJEZIUIUkRkhQhSRGSFCFJEZIUIUkRkhQhSRGSFCFJEZIUIUkR
-        khQhSRGSFCFJEZIUIUkRkhQhSRGSFCFJEZIUIUkRkhQhSRGSFCFJEZIUIUkRkhQhSRGSFCFJEZIUIUkR
-        khQhSRGSFCFJEZIUIUkRkhQhSRGSFCFJEZIUIUkRkhQhSRGSFCFJEZIUIUkRkhQhSRGSFCFJEZIUIUkR
-        khQhCZk9cKOm9nRFungAAAAASUVORK5CYII=
-</value>
-  </data>
+  <metadata name="$this.TrayHeight" type="System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>46</value>
+  </metadata>
 </root>
